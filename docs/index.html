@@ -365,6 +365,45 @@
     }
     .inline-copy-btn { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
+    .mobile-pc-handoff {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      gap: 0.7rem;
+      flex-direction: column;
+    }
+    .mobile-pc-handoff-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+    .mobile-pc-handoff-head svg { flex: 0 0 auto; margin-top: 2px; color: var(--accent-ink); }
+    .mobile-pc-handoff-note { color: var(--fg-muted); font-size: 0.8rem; margin-top: 0.15rem; }
+    .mobile-pc-handoff-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .mobile-handoff-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+    .mobile-handoff-btn:hover { border-color: var(--fg); }
+    .mobile-handoff-btn-accent { border-color: var(--accent-ink); color: var(--accent-ink); }
+
     @media (max-width: 767px) {
       .hero-runway { min-height: auto; background: var(--bg); }
       .hero-sticky { position: relative; height: auto; min-height: auto; flex-direction: column; padding-top: 4.5rem; padding-bottom: 2.75rem; }
@@ -374,6 +413,7 @@
       .hero-actions .action-btn { width: 100%; }
       .dl-switch { width: 100%; }
       .dl-mode-btn { flex: 1 1 auto; text-align: center; }
+      .mobile-pc-handoff { display: flex; }
     }
 
     /* =========================================================================
@@ -1552,6 +1592,26 @@
               </a>
             </div>
 
+            <div class="mobile-pc-handoff" role="note" aria-label="Guardar enlace para Windows">
+              <div class="mobile-pc-handoff-head">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <div>
+                  <strong data-i18n="mob.title">¿Estás desde tu celular? Tornio es para Windows PC.</strong>
+                  <div class="mobile-pc-handoff-note" data-i18n="mob.desc">Guarda o envíate este enlace para descargarlo en 1 clic cuando estés en tu computadora.</div>
+                </div>
+              </div>
+              <div class="mobile-pc-handoff-actions">
+                <button type="button" class="mobile-handoff-btn mobile-handoff-btn-accent" id="mobile-copy-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-i18n="mob.copyBtn">Copiar enlace</span>
+                </button>
+                <button type="button" class="mobile-handoff-btn" id="mobile-share-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span data-i18n="mob.shareBtn">Enviármelo</span>
+                </button>
+              </div>
+            </div>
+
             <div class="hero-proof-line">
               <span>SHA-256: <strong id="hero-sha-code" style="color:var(--fg);">01bb6bace0d2...c79e91b0f</strong></span>
               <button type="button" class="inline-copy-btn" id="hero-copy-sha" data-i18n="dl.copy">Copiar firma</button>
@@ -2365,6 +2425,12 @@
         'hero.desc': 'Una aplicación gratuita y de código abierto para Windows con 58 herramientas listas para usar sin internet. Sin crear cuentas, sin marcas de agua y sin subir tus archivos a páginas desconocidas.',
         'hero.starBtn': 'Ver proyecto en GitHub',
         'hero.meta': 'Versión 3.0.0 · Código abierto',
+        'mob.title': '¿Estás desde tu celular? Tornio es para Windows PC.',
+        'mob.desc': 'Guarda o envíate este enlace para descargarlo en 1 clic cuando estés en tu computadora.',
+        'mob.copyBtn': 'Copiar enlace',
+        'mob.shareBtn': 'Enviármelo',
+        'mob.copied': 'Enlace copiado',
+        'mob.shareText': 'Descargar Tornio gratis para Windows (58 herramientas sin internet):',
         'dl.tabSetup': 'Instalador · 158.0 MB', 'dl.tabPortable': 'Portable · 161.1 MB', 'dl.copy': 'Copiar firma', 'dl.copied': 'Copiada',
         'dl.btnSetup': 'Descargar Instalador (158.0 MB)', 'dl.btnPortable': 'Descargar Portable (161.1 MB)',
         'dl.card1Title': 'Instalador Recomendado (Windows 10 / 11)',
@@ -2472,6 +2538,12 @@
         'hero.desc': 'A free, open-source Windows app with 58 everyday tools running right inside your computer. No accounts, no watermarks, and zero file uploads to unknown servers.',
         'hero.starBtn': 'View & Star on GitHub',
         'hero.meta': 'Version 3.0.0 · Open Source',
+        'mob.title': 'Browsing on your phone? Tornio runs on Windows PC.',
+        'mob.desc': 'Save or send yourself this link to install it in 1 click once you are back at your computer.',
+        'mob.copyBtn': 'Copy link',
+        'mob.shareBtn': 'Send to myself',
+        'mob.copied': 'Link copied',
+        'mob.shareText': 'Download Tornio free for Windows (58 offline tools):',
         'dl.tabSetup': 'Installer · 158.0 MB', 'dl.tabPortable': 'Portable · 161.1 MB', 'dl.copy': 'Copy hash', 'dl.copied': 'Copied',
         'dl.btnSetup': 'Download Installer (158.0 MB)', 'dl.btnPortable': 'Download Portable (161.1 MB)',
         'dl.card1Title': 'Recommended Installer (Windows 10 / 11)',
@@ -2820,6 +2892,34 @@
       document.getElementById('hero-copy-sha').addEventListener('click', function () { copyTxt(CFG.downloads[state.dl].sha256, this); });
       document.getElementById('trust-copy-sha').addEventListener('click', function () { copyTxt(CFG.downloads.installer.sha256, this); });
       document.getElementById('copy-ps-btn').addEventListener('click', function () { copyTxt(document.getElementById('ps-cmd').textContent, this); });
+
+      const SITE_SHARE_URL = 'https://albert-dilas.github.io/Tornio/';
+      const mobCopyBtn = document.getElementById('mobile-copy-link');
+      if (mobCopyBtn) {
+        mobCopyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SITE_SHARE_URL).catch(() => {});
+          }
+          const span = mobCopyBtn.querySelector('span');
+          if (span) {
+            span.textContent = t('mob.copied');
+            setTimeout(() => { span.textContent = t('mob.copyBtn'); }, 1800);
+          }
+        });
+      }
+      const mobShareBtn = document.getElementById('mobile-share-link');
+      if (mobShareBtn) {
+        mobShareBtn.addEventListener('click', () => {
+          const shareText = t('mob.shareText');
+          if (navigator.share) {
+            navigator.share({ title: 'Tornio v3.0.0', text: shareText, url: SITE_SHARE_URL }).catch(() => {});
+          } else {
+            const subject = encodeURIComponent('Tornio v3.0.0 — Windows PC');
+            const body = encodeURIComponent(`${shareText}\n${SITE_SHARE_URL}`);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+          }
+        });
+      }
 
       // =======================================================================
       // SEQUENCE 2 ENGINE: 5 LARGER RETINA VIEWS + 5S AUTO-ADVANCE + LIGHTBOX
