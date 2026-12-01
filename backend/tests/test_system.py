@@ -10,7 +10,7 @@ def test_system_status():
     response = client.get("/api/v1/system/status")
     assert response.status_code == 200
     data = response.json()
-    assert data["version"] == "3.0.0"
+    assert data["version"] == "3.1.0"
     assert isinstance(data["capabilities"], dict)
     assert isinstance(data["capabilities"]["ocr"], bool)
     assert isinstance(data["capabilities"]["word_to_pdf"], bool)
@@ -18,6 +18,7 @@ def test_system_status():
     assert isinstance(data["capabilities"]["yt_dlp"], bool)
     assert isinstance(data["capabilities"]["rembg_onnx"], bool)
     assert isinstance(data["capabilities"]["whisper_cpu"], bool)
+    assert isinstance(data["capabilities"]["llm_local"], bool)
     assert isinstance(data["ocr_languages"], list)
     assert data["max_file_size_mb"] == 500
     assert isinstance(data.get("modules"), dict)
@@ -27,6 +28,7 @@ def test_system_status():
     assert "yt_dlp" in data["modules"]
     assert "rembg_onnx" in data["modules"]
     assert "whisper_cpu" in data["modules"]
+    assert "llm_local" in data["modules"]
     assert isinstance(data["modules"]["winget_available"], bool)
     assert isinstance(data.get("system"), dict)
 
@@ -54,7 +56,7 @@ def test_system_updates_online_newer(monkeypatch):
     assert response.status_code == 200
     data = response.json()
     assert data == {
-        "current": "3.0.0",
+        "current": "3.1.0",
         "latest": "3.2.0",
         "update_available": True,
         "online": True,
@@ -73,8 +75,8 @@ def test_system_updates_online_up_to_date_and_cached(monkeypatch):
 
         def json(self):
             return {
-                "tag_name": "v3.0.0",
-                "html_url": "https://github.com/albert-dilas/Tornio/releases/tag/v3.0.0",
+                "tag_name": "v3.1.0",
+                "html_url": "https://github.com/albert-dilas/Tornio/releases/tag/v3.1.0",
             }
 
     async def mock_get(self, url, **kwargs):
@@ -106,7 +108,7 @@ def test_system_updates_offline_fallback(monkeypatch):
     assert response.status_code == 200
     data = response.json()
     assert data == {
-        "current": "3.0.0",
+        "current": "3.1.0",
         "latest": None,
         "update_available": False,
         "online": False,
@@ -217,14 +219,14 @@ def test_system_updates_parses_notes_and_assets(monkeypatch):
 
         def json(self):
             return {
-                "tag_name": "v3.1.0",
-                "name": "Tornio v3.1.0 Release",
-                "html_url": "https://github.com/albert-dilas/Tornio/releases/tag/v3.1.0",
+                "tag_name": "v3.2.0",
+                "name": "Tornio v3.2.0 Release",
+                "html_url": "https://github.com/albert-dilas/Tornio/releases/tag/v3.2.0",
                 "body": "Novedades y mejoras importantes.",
                 "assets": [
                     {
-                        "name": "Tornio_Setup_v3.1.0.exe",
-                        "browser_download_url": "https://github.com/albert-dilas/Tornio/releases/download/v3.1.0/Tornio_Setup_v3.1.0.exe",
+                        "name": "Tornio_Setup_v3.2.0.exe",
+                        "browser_download_url": "https://github.com/albert-dilas/Tornio/releases/download/v3.2.0/Tornio_Setup_v3.2.0.exe",
                     }
                 ],
             }
@@ -238,7 +240,7 @@ def test_system_updates_parses_notes_and_assets(monkeypatch):
     assert res.status_code == 200
     data = res.json()
     assert data["update_available"] is True
-    assert data["latest"] == "3.1.0"
+    assert data["latest"] == "3.2.0"
     assert data["notes"] == "Novedades y mejoras importantes."
-    assert "Tornio_Setup_v3.1.0.exe" in data["download_url"]
+    assert "Tornio_Setup_v3.2.0.exe" in data["download_url"]
 

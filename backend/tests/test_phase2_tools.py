@@ -187,15 +187,38 @@ def test_files_dev_and_ai_local_endpoints(client):
     )
     assert res_qr.status_code == 200
 
-    # 7. ai-doc-summary & ai-doc-chunks
+    # 7. ai-doc-summary (requiere LLM local real: 503 honesto sin modelo, 200 con modelo activo) & ai-doc-chunks
+    from app.services.llm_runtime import llm_runtime_manager
+
     pdf_bytes = _make_sample_pdf(
         "El contrato de prestación de servicios establece entregas trimestrales verificadas. "
         "Contacto oficial: soporte@empresa.org o telefono +51 999888777."
     )
-    res_sum = client.post(
-        "/api/v1/tools/ai-doc-summary",
-        files={"file": ("contrato.pdf", pdf_bytes, "application/pdf")},
-    )
+
+    async def _fake_stream(endpoint, messages, max_tokens=1200, temperature=0.25):
+        yield "## Resumen Ejecutivo\nEntregas trimestrales verificadas."
+
+    orig_resolve = llm_runtime_manager.resolve_active_endpoint
+    orig_stream = llm_runtime_manager.stream_chat_completion
+    try:
+        llm_runtime_manager.resolve_active_endpoint = lambda: {
+            "provider": "llama_cpp",
+            "base_url": "http://127.0.0.1:19999",
+            "model_name": "Qwen2.5 3B Instruct",
+            "api_model": "qwen2.5-3b.gguf",
+            "context_window": 4096,
+            "acceleration": "cpu",
+            "fallback_notice": None,
+        }
+        llm_runtime_manager.stream_chat_completion = _fake_stream
+        res_sum = client.post(
+            "/api/v1/tools/ai-doc-summary",
+            files={"file": ("contrato.pdf", pdf_bytes, "application/pdf")},
+        )
+    finally:
+        llm_runtime_manager.resolve_active_endpoint = orig_resolve
+        llm_runtime_manager.stream_chat_completion = orig_stream
+
     assert res_sum.status_code == 200
     assert "Resumen Ejecutivo" in res_sum.text
 

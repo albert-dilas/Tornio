@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")

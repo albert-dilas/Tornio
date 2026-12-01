@@ -640,8 +640,8 @@ export const es: TranslationDictionary = {
     },
     'ai-local': {
       name: 'IA Local',
-      tagline: 'Voz y lectura sin conexión',
-      description: 'Transcripción privada Whisper CPU, síntesis vocal local, resumen documental y segmentación RAG.',
+      tagline: 'LLM local, voz y lectura',
+      description: 'Síntesis documental, actas de reuniones y análisis de datos/código con LLM local adaptable al hardware, además de Whisper y voz offline.',
     },
     'web-online': {
       name: 'Captura Web y Red',
@@ -874,8 +874,16 @@ export const es: TranslationDictionary = {
       description: 'Convierte texto y apuntes Markdown en locución WAV offline sin enviar datos.',
     },
     'ai-doc-summary': {
-      name: 'Resumen Documental Local',
-      description: 'Extrae puntos clave y glosarios estructurados con modelos locales.',
+      name: 'Resumidor de Documentos y Libros',
+      description: 'Síntesis con LLM local para PDF (con OCR), DOCX, PPTX, EPUB, HTML y varios archivos en 6 modos.',
+    },
+    'ai-meeting-notes': {
+      name: 'Sintetizador de Reuniones y Transcripciones',
+      description: 'Convierte subtítulos (SRT/VTT), notas o audio/video (Whisper) en actas, tareas con responsables y apuntes.',
+    },
+    'ai-data-analyzer': {
+      name: 'Analizador de Datos, Tablas y Código',
+      description: 'Pre-calcula métricas exactas de CSV/XLSX/JSON, agrupa logs y analiza código antes de sintetizar con IA local.',
     },
     'ai-doc-chunks': {
       name: 'Dividir Documento en Bloques',
@@ -931,7 +939,7 @@ export const es: TranslationDictionary = {
     phase2ModalTitle: 'Módulo en desarrollo',
     phase2ModalBody: 'Esta herramienta forma parte de la arquitectura modular de Tornio v3 y se activará en próximas actualizaciones manteniendo compatibilidad con tus Archivos de Sesión.',
     phase2ModalTarget: 'Entrega estimada',
-    phase2ModalOpenRoadmap: 'Ver Roadmap completo (58 módulos)',
+    phase2ModalOpenRoadmap: 'Ver Roadmap completo (60 módulos)',
     phase2ModalOpenModules: 'Preparar motores locales',
     telemetryCpu: 'CPU',
     telemetryRam: 'RAM',
@@ -960,7 +968,7 @@ export const es: TranslationDictionary = {
       configureEngines: 'Configurar motores',
       desktopSettings: 'Sistema y Escritorio',
     },
-    studioEvolutionNotice: 'Tornio v3.0 · 58 herramientas locales activas. Próximas actualizaciones sumarán nuevos flujos impulsados por la comunidad.',
+    studioEvolutionNotice: 'Tornio v3.1 · 60 herramientas locales activas. Próximas actualizaciones sumarán nuevos flujos impulsados por la comunidad.',
     proposeToolBtn: 'Proponer una herramienta',
     viewRoadmapLink: 'Explorar Roadmap',
   },
@@ -1086,7 +1094,7 @@ export const es: TranslationDictionary = {
   },
   modulesModal: {
     title: 'Centro de Motores Locales',
-    subtitle: 'Conecta o instala en 1 clic los 6 motores opcionales de Tornio sin abrir consolas.',
+    subtitle: 'Conecta o instala en 1 clic los 7 motores opcionales de Tornio sin abrir consolas.',
     rescanSystem: 'Re-escanear sistema',
     rescanDone: 'Escaneo del sistema completado.',
     rescanError: 'No se pudo conectar con el motor local para escanear.',
@@ -1162,6 +1170,13 @@ export const es: TranslationDictionary = {
         installDesc: 'Prepara un entorno Python aislado con faster-whisper en módulos locales.',
         placeholderPath: '',
       },
+      llm_local: {
+        title: 'Motor LLM Local (llama.cpp / Ollama)',
+        shortTitle: 'LLM Local',
+        subtitle: 'Modelos de lenguaje ligeros en 127.0.0.1 con aceleración Vulkan/CPU para los 3 especialistas de síntesis.',
+        installDesc: 'Descarga el binario portable llama.cpp y el modelo ligero recomendado para tu equipo.',
+        placeholderPath: 'Ej. C:\\modelos\\qwen2.5-3b-instruct-q4_k_m.gguf',
+      },
     },
   },
   commandPalette: {
@@ -1175,7 +1190,7 @@ export const es: TranslationDictionary = {
     actions: {
       modules: {
         label: 'Abrir Centro de Motores Locales',
-        description: 'Instalar o conectar Tesseract, LibreOffice, FFmpeg, yt-dlp, ONNX y Whisper',
+        description: 'Instalar o conectar Tesseract, LibreOffice, FFmpeg, yt-dlp, ONNX, Whisper y LLM Local',
       },
       workspace: {
         label: 'Ir a Archivos de Sesión',
@@ -1213,7 +1228,7 @@ export const es: TranslationDictionary = {
   },
   settings: {
     title: 'Ajustes y Personalización',
-    subtitle: 'Configura la estética de Tornio, organiza tus Estudios, gestiona los 6 motores locales y exporta tu perfil.',
+    subtitle: 'Configura la estética de Tornio, organiza tus Estudios, gestiona los 7 motores locales y exporta tu perfil.',
     checkUpdatesBtn: 'Buscar actualizaciones',
     resetDefaults: 'Restablecer valores',
     resetConfirm: 'Deseas restablecer todos los ajustes a los valores de fábrica?',

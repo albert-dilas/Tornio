@@ -31,7 +31,7 @@ def _cleanup_jobs_and_assets():
 
 def test_branding_config_and_legacy_migration(tmp_path, monkeypatch):
     assert settings.PROJECT_NAME == "Tornio"
-    assert settings.VERSION == "3.0.0"
+    assert settings.VERSION == "3.1.0"
     assert settings.USER_MODELS_DIR == settings.USER_DATA_DIR / "models"
     assert settings.USER_BIN_DIR == settings.USER_DATA_DIR / "bin"
     assert settings.USER_RECIPES_DIR == settings.USER_DATA_DIR / "recipes"
@@ -171,10 +171,10 @@ def test_six_engine_modules_status_and_config(tmp_path, monkeypatch):
     res = client.get("/api/v1/system/status")
     assert res.status_code == 200
     payload = res.json()
-    assert payload["version"] == "3.0.0"
+    assert payload["version"] == "3.1.0"
     assert payload["project_name"] == "Tornio"
 
-    for mod_id in ("ocr", "word_to_pdf", "ffmpeg", "yt_dlp", "rembg_onnx", "whisper_cpu"):
+    for mod_id in ("ocr", "word_to_pdf", "ffmpeg", "yt_dlp", "rembg_onnx", "whisper_cpu", "llm_local"):
         assert mod_id in payload["capabilities"]
         assert mod_id in payload["modules"]
 

@@ -18,7 +18,8 @@ export type ModuleId =
   | 'ffmpeg'
   | 'yt_dlp'
   | 'rembg_onnx'
-  | 'whisper_cpu';
+  | 'whisper_cpu'
+  | 'llm_local';
 
 export type BinaryModuleId = 'ocr' | 'word_to_pdf' | 'ffmpeg' | 'yt_dlp';
 export type InstallableModuleId = ModuleId | 'ocr_lang_spa';
@@ -41,6 +42,7 @@ export interface SystemCapabilities {
   yt_dlp: boolean;
   rembg_onnx: boolean;
   whisper_cpu: boolean;
+  llm_local: boolean;
 }
 
 export interface SystemModulesInfo {
@@ -50,6 +52,7 @@ export interface SystemModulesInfo {
   yt_dlp?: ModuleStatusInfo;
   rembg_onnx?: ModuleStatusInfo;
   whisper_cpu?: ModuleStatusInfo;
+  llm_local?: ModuleStatusInfo;
   winget_available: boolean;
 }
 
@@ -671,4 +674,224 @@ export async function applySelfUpdate(): Promise<{
 export async function cancelActiveRequest(requestId: string): Promise<void> {
   if (!requestId) return;
   await apiClient.post(`/system/cancel-request/${encodeURIComponent(requestId)}`, {}, { timeout: 2500 });
+}
+
+// ============================================================================
+// LOCAL LLM ENGINE & AI SYNTHESIS API (v3.1.0)
+// ============================================================================
+
+export type LlmProviderId = 'llama_cpp' | 'ollama' | 'openai_compat';
+export type LlmAccelerationMode = 'auto' | 'vulkan' | 'cpu';
+export type SynthesisSpecialistId = 'documents' | 'meetings' | 'data_code';
+export type SynthesisDepthId = 'brief' | 'balanced' | 'deep';
+export type SynthesisLanguageId = 'auto' | 'es' | 'en';
+export type SynthesisExportFormat = 'md' | 'txt' | 'json' | 'pdf';
+
+export interface LlmGpuInfo {
+  vendor: string;
+  name: string;
+  vram_gb: number;
+  driver: string;
+  dedicated: boolean;
+}
+
+export interface LlmHardwareProfile {
+  cpu_physical_cores: number;
+  cpu_logical_cores: number;
+  has_avx2: boolean;
+  total_ram_gb: number;
+  available_ram_gb: number;
+  gpu: LlmGpuInfo | null;
+  vulkan_available: boolean;
+  recommended_acceleration: 'vulkan' | 'cpu';
+  recommended_model_id: string;
+  recommended_context: number;
+  notes: string[];
+}
+
+export interface LlmCatalogItem {
+  id: string;
+  tier: 'ultra_light' | 'light' | 'balanced' | 'precision';
+  name: string;
+  family: string;
+  quantization: string;
+  repo: string;
+  filename: string;
+  ollama_tag: string;
+  size_mb: number;
+  min_ram_gb: number;
+  min_vram_gb: number;
+  context_window: number;
+  license: string;
+  languages: string[];
+  summary_es: string;
+  summary_en: string;
+  installed: boolean;
+  recommended: boolean;
+  fits_hardware: boolean;
+}
+
+export interface LlmInstalledModel {
+  id: string;
+  name: string;
+  filename: string;
+  path: string;
+  size_mb: number;
+  source: string;
+  context_window: number;
+}
+
+export interface LlmTaskProgress {
+  status: 'idle' | 'installing' | 'downloading' | 'completed' | 'failed' | 'cancelled';
+  kind: string | null;
+  target_id: string | null;
+  stage: string;
+  message: string;
+  downloaded_bytes: number;
+  total_bytes: number;
+  percent: number;
+  speed_mb_s: number;
+}
+
+export interface LlmStatusResponse {
+  ready: boolean;
+  provider: LlmProviderId;
+  active_engine: string | null;
+  active_model_id: string | null;
+  config: {
+    provider: LlmProviderId;
+    active_model_id: string;
+    acceleration: LlmAccelerationMode;
+    ollama_url: string;
+    ollama_model: string;
+    openai_compat_url: string;
+    openai_compat_model: string;
+    custom_gguf_paths: string[];
+    idle_unload_seconds: number;
+  };
+  hardware: LlmHardwareProfile;
+  llama_cpp: {
+    installed: boolean;
+    binary_path: string | null;
+    models_dir: string;
+    installed_models: LlmInstalledModel[];
+    runtime: {
+      server_running: boolean;
+      port: number | null;
+      loaded_model_path: string | null;
+      active_acceleration: string;
+      fallback_notice: string | null;
+    };
+  };
+  external: {
+    ollama: {
+      installed: boolean;
+      running: boolean;
+      url: string;
+      models: string[];
+    };
+    openai_compat: {
+      running: boolean;
+      url: string;
+      models: string[];
+    };
+  };
+  catalog: LlmCatalogItem[];
+  task: LlmTaskProgress;
+  winget_available: boolean;
+}
+
+export async function fetchLlmStatus(refresh = false, signal?: AbortSignal): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.get<LlmStatusResponse>('/llm/status', {
+    params: refresh ? { refresh: true } : undefined,
+    timeout: 8000,
+    signal,
+  });
+  return data;
+}
+
+export async function updateLlmConfig(patch: {
+  provider?: LlmProviderId;
+  active_model_id?: string;
+  acceleration?: LlmAccelerationMode;
+  ollama_url?: string;
+  ollama_model?: string;
+  openai_compat_url?: string;
+  openai_compat_model?: string;
+  idle_unload_seconds?: number;
+}): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>('/llm/config', patch, { timeout: 10000 });
+  return data;
+}
+
+export async function installLlmStack(payload: {
+  model_id?: string;
+  acceleration?: LlmAccelerationMode;
+}): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>('/llm/install', payload, { timeout: 15000 });
+  return data;
+}
+
+export async function installOllamaEngine(): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>('/llm/install-ollama', {}, { timeout: 15000 });
+  return data;
+}
+
+export async function pullOllamaModel(tag: string): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>('/llm/ollama-pull', { tag }, { timeout: 15000 });
+  return data;
+}
+
+export async function cancelLlmTask(): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>('/llm/cancel-task', {}, { timeout: 5000 });
+  return data;
+}
+
+export async function pickLocalGgufModel(): Promise<LlmStatusResponse & { selected?: boolean; path?: string }> {
+  const { data } = await apiClient.post<LlmStatusResponse & { selected?: boolean; path?: string }>(
+    '/llm/pick-gguf',
+    {},
+    { timeout: 125000 }
+  );
+  return data;
+}
+
+export async function deleteLocalLlmModel(modelId: string): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>(
+    '/llm/delete-model',
+    { model_id: modelId },
+    { timeout: 10000 }
+  );
+  return data;
+}
+
+export async function unloadLocalLlmRuntime(): Promise<LlmStatusResponse> {
+  const { data } = await apiClient.post<LlmStatusResponse>('/llm/unload', {}, { timeout: 8000 });
+  return data;
+}
+
+export async function exportSynthesisFile(payload: {
+  export_format: SynthesisExportFormat;
+  title: string;
+  markdown_content: string;
+  specialist: SynthesisSpecialistId;
+  mode: string;
+  model_name?: string;
+  metrics?: Record<string, unknown>;
+  verified_digest?: string;
+  save_to_tray?: boolean;
+}): Promise<Blob | { saved: boolean; asset?: SessionAssetRecord }> {
+  if (payload.save_to_tray) {
+    const { data } = await apiClient.post<{ saved: boolean; asset?: SessionAssetRecord }>(
+      '/synthesis/export',
+      payload,
+      { timeout: 30000 }
+    );
+    return data;
+  }
+  const { data } = await apiClient.post<Blob>('/synthesis/export', payload, {
+    responseType: 'blob',
+    timeout: 45000,
+  });
+  return data;
 }

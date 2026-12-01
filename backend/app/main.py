@@ -35,6 +35,7 @@ from app.services.desktop_service import (
     purge_temp_storage,
     self_updater,
 )
+from app.services.llm_runtime import llm_runtime_manager
 from app.services.workspace_inspector import inspect_file_sync
 from app.utils.helpers import cleanup_expired_temp_files
 
@@ -144,6 +145,11 @@ async def lifespan(app: FastAPI):
             await cleanup_task
         except asyncio.CancelledError:
             pass
+
+        try:
+            llm_runtime_manager.shutdown()
+        except Exception as exc:
+            logger.warning("Error deteniendo llama-server al cerrar Tornio: %s", exc)
 
         keep_temp = os.environ.get("TORNIO_KEEP_TEMP_ON_SHUTDOWN", "").strip().lower() in (
             "1",

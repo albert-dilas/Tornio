@@ -83,6 +83,7 @@ export default function HomeActionHeader({
         capabilities.yt_dlp,
         capabilities.rembg_onnx,
         capabilities.whisper_cpu,
+        capabilities.llm_local,
       ].filter(Boolean).length
     : 0;
 
@@ -146,8 +147,8 @@ export default function HomeActionHeader({
         ? `Processing (${Math.max(1, activeJobsCount)})`
         : `Procesando (${Math.max(1, activeJobsCount)})`
       : locale === 'en'
-      ? `Core · ${readyEnginesCount}/6`
-      : `Núcleo · ${readyEnginesCount}/6`;
+      ? `Core · ${readyEnginesCount}/7`
+      : `Núcleo · ${readyEnginesCount}/7`;
 
   const storageData = 'data' in storageState ? storageState.data : undefined;
   const storageLoading = isResourceBusy(storageState) && !storageData;
@@ -312,7 +313,7 @@ export default function HomeActionHeader({
                   <span>{t.home.orbPopover.configureEngines}</span>
                 </span>
                 <span className="font-mono text-[10px] text-[var(--fg-muted)]">
-                  {readyEnginesCount}/6
+                  {readyEnginesCount}/7
                 </span>
               </button>
 

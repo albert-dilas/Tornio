@@ -166,6 +166,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       capabilities.yt_dlp,
       capabilities.rembg_onnx,
       capabilities.whisper_cpu,
+      capabilities.llm_local,
     ];
     return flags.filter(Boolean).length;
   }, [capabilities]);
@@ -410,7 +411,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </span>
           {!collapsed && (
             <span className="font-mono text-[10px] px-1.5 py-0.2 rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]">
-              {readyEnginesCount}/6
+              {readyEnginesCount}/7
             </span>
           )}
         </button>

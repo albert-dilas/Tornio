@@ -18,7 +18,8 @@ export type ModuleRequirement =
   | 'ffmpeg'
   | 'yt_dlp'
   | 'rembg_onnx'
-  | 'whisper_cpu';
+  | 'whisper_cpu'
+  | 'llm_local';
 
 export interface StudioDefinition {
   id: StudioId;
@@ -80,7 +81,7 @@ export const WORKSPACE_PROFILES: Record<WorkspaceProfileId, WorkspaceProfilePres
       'compress-pdf',
       'sign-pdf',
       'redact-pdf',
-      'pdf-to-word',
+      'ai-meeting-notes',
       'pdf-tables-csv',
     ],
   },
@@ -89,11 +90,11 @@ export const WORKSPACE_PROFILES: Record<WorkspaceProfileId, WorkspaceProfilePres
     studioOrder: ['documents', 'ai-local', 'web-online', 'images', 'audio', 'video', 'files-dev'],
     pinnedToolIds: [
       'ocr-pdf',
-      'ai-transcribe',
       'ai-doc-summary',
+      'ai-meeting-notes',
+      'ai-transcribe',
       'pdf-to-markdown',
       'merge-pdf',
-      'ai-tts-local',
     ],
   },
   creator: {
@@ -112,11 +113,11 @@ export const WORKSPACE_PROFILES: Record<WorkspaceProfileId, WorkspaceProfilePres
     id: 'developer',
     studioOrder: ['files-dev', 'ai-local', 'web-online', 'documents', 'images', 'video', 'audio'],
     pinnedToolIds: [
+      'ai-data-analyzer',
       'data-transform',
       'file-hash-verify',
       'regex-diff-lab',
       'file-vault',
-      'web-headers-ssl',
       'ai-doc-chunks',
     ],
   },
@@ -625,8 +626,41 @@ export const ALL_STUDIO_TOOLS: StudioToolItem[] = [
   },
 
   // ========================
-  // 6. LOCAL AI STUDIO (4 active tools)
+  // 6. LOCAL AI STUDIO (6 active tools)
   // ========================
+  {
+    id: 'ai-doc-summary',
+    studio: 'ai-local',
+    category: 'ai',
+    iconName: 'book-open',
+    href: '/ai-doc-summary',
+    status: 'active',
+    requiredCapability: 'llm_local',
+    isNew: true,
+    accepts: ['.pdf', '.docx', '.pptx', '.epub', '.md', '.txt', '.html', '.rtf'],
+  },
+  {
+    id: 'ai-meeting-notes',
+    studio: 'ai-local',
+    category: 'ai',
+    iconName: 'clipboard-list',
+    href: '/ai-meeting-notes',
+    status: 'active',
+    requiredCapability: 'llm_local',
+    isNew: true,
+    accepts: ['.srt', '.vtt', '.txt', '.md', '.docx', '.mp3', '.wav', '.m4a', '.mp4', '.ogg', '.mkv'],
+  },
+  {
+    id: 'ai-data-analyzer',
+    studio: 'ai-local',
+    category: 'ai',
+    iconName: 'file-spreadsheet',
+    href: '/ai-data-analyzer',
+    status: 'active',
+    requiredCapability: 'llm_local',
+    isNew: true,
+    accepts: ['.csv', '.tsv', '.xlsx', '.json', '.yaml', '.yml', '.xml', '.log', '.py', '.ts', '.tsx', '.js', '.sql'],
+  },
   {
     id: 'ai-transcribe',
     studio: 'ai-local',
@@ -634,7 +668,6 @@ export const ALL_STUDIO_TOOLS: StudioToolItem[] = [
     iconName: 'mic',
     href: '/ai-transcribe',
     status: 'active',
-    isNew: true,
     accepts: ['.mp3', '.wav', '.m4a', '.mp4', '.mkv', '.ogg'],
   },
   {
@@ -644,18 +677,7 @@ export const ALL_STUDIO_TOOLS: StudioToolItem[] = [
     iconName: 'volume-2',
     href: '/ai-tts-local',
     status: 'active',
-    isNew: true,
     accepts: ['.txt', '.md', '.pdf'],
-  },
-  {
-    id: 'ai-doc-summary',
-    studio: 'ai-local',
-    category: 'ai',
-    iconName: 'file-search',
-    href: '/ai-doc-summary',
-    status: 'active',
-    isNew: true,
-    accepts: ['.pdf', '.md', '.txt'],
   },
   {
     id: 'ai-doc-chunks',
@@ -723,13 +745,16 @@ export const EXPLICIT_TOOL_ROUTE_IDS = new Set<string>([
   'protect-pdf',
   'unlock-pdf',
   'video-studio',
+  'ai-doc-summary',
+  'ai-meeting-notes',
+  'ai-data-analyzer',
 ]);
 
 export const DYNAMIC_STUDIO_TOOL_IDS: string[] = ALL_STUDIO_TOOLS.map((t) => t.id).filter(
   (id) => !EXPLICIT_TOOL_ROUTE_IDS.has(id)
 );
 
-export const TOOL_COUNT = ALL_STUDIO_TOOLS.length; // 58
+export const TOOL_COUNT = ALL_STUDIO_TOOLS.length; // 60
 export const ACTIVE_STUDIO_TOOLS = ALL_STUDIO_TOOLS.filter((t) => t.status === 'active');
 
 export function getStudioById(id: string): StudioDefinition | undefined {

@@ -14,6 +14,7 @@ from packaging.version import Version, InvalidVersion
 from app.core.config import settings
 from app.core.exceptions import BusinessRuleError, PDFProcessingError
 from app.services.desktop_service import get_desktop_config
+from app.services.llm_runtime import llm_runtime_manager
 from app.utils.binaries import (
     _get_user_tessdata_dir,
     clear_binaries_cache,
@@ -46,9 +47,9 @@ YT_DLP_WIN_URL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-d
 YT_DLP_POSIX_URL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
 UPDATE_CACHE_TTL_SECONDS = 6 * 3600  # 6 horas
 
-ALL_MODULE_IDS = ("ocr", "word_to_pdf", "ffmpeg", "yt_dlp", "rembg_onnx", "whisper_cpu")
+ALL_MODULE_IDS = ("ocr", "word_to_pdf", "ffmpeg", "yt_dlp", "rembg_onnx", "whisper_cpu", "llm_local")
 BINARY_MODULE_IDS = ("ocr", "word_to_pdf", "ffmpeg", "yt_dlp")
-INSTALLABLE_MODULE_IDS = ("ocr", "ocr_lang_spa", "word_to_pdf", "ffmpeg", "yt_dlp", "rembg_onnx", "whisper_cpu")
+INSTALLABLE_MODULE_IDS = ("ocr", "ocr_lang_spa", "word_to_pdf", "ffmpeg", "yt_dlp", "rembg_onnx", "whisper_cpu", "llm_local")
 
 _update_cache: Optional[Dict[str, Any]] = None
 _update_cache_timestamp: float = 0.0
@@ -391,11 +392,13 @@ class SystemService:
         yt_dlp_info = get_yt_dlp_info()
         rembg_info = get_rembg_info()
         whisper_info = get_whisper_info()
+        llm_info = llm_runtime_manager.get_module_summary()
 
         ffmpeg_available = bool(ffmpeg_info["available"])
         yt_dlp_available = bool(yt_dlp_info["available"])
         rembg_available = bool(rembg_info["available"])
         whisper_available = bool(whisper_info["available"])
+        llm_available = bool(llm_info["available"])
 
         ocr_state = _install_states.get("ocr", {"status": "idle", "message": None})
         word_state = _install_states.get("word_to_pdf", {"status": "idle", "message": None})
@@ -429,6 +432,7 @@ class SystemService:
                 "yt_dlp": yt_dlp_available,
                 "rembg_onnx": rembg_available,
                 "whisper_cpu": whisper_available,
+                "llm_local": llm_available,
             },
             "ocr_languages": ocr_languages,
             "max_file_size_mb": settings.MAX_FILE_SIZE_MB,
@@ -486,6 +490,7 @@ class SystemService:
                     "install_status": whisper_state.get("status") or "idle",
                     "install_message": whisper_state.get("message"),
                 },
+                "llm_local": llm_info,
                 "winget_available": find_winget() is not None,
             },
             "system": {
@@ -517,6 +522,21 @@ class SystemService:
             )
 
         cleaned_path = (path or "").strip()
+        if mod == "llm_local":
+            if not cleaned_path:
+                set_custom_binary_path("llama_server", None)
+                return SystemService.get_status()
+            if cleaned_path.lower().endswith(".gguf"):
+                llm_runtime_manager.register_custom_gguf(cleaned_path)
+                return SystemService.get_status()
+            resolved_llama = resolve_binary_candidate(cleaned_path, ["llama-server.exe", "llama-server"])
+            if not resolved_llama or not os.path.isfile(resolved_llama):
+                raise BusinessRuleError(
+                    "Selecciona un ejecutable llama-server.exe o un archivo de modelo .gguf valido."
+                )
+            set_custom_binary_path("llama_server", resolved_llama)
+            return SystemService.get_status()
+
         if not cleaned_path:
             set_custom_binary_path(mod, None)
             return SystemService.get_status()
@@ -615,6 +635,10 @@ class SystemService:
             raise BusinessRuleError(
                 f"Modulo invalido. Usa uno de: {', '.join(INSTALLABLE_MODULE_IDS)}."
             )
+
+        if mod == "llm_local":
+            llm_runtime_manager.start_install_stack()
+            return {"started": True, "module": mod, **SystemService.get_status()}
 
         state_key = "ocr" if mod in ("ocr", "ocr_lang_spa") else mod
         _install_states[state_key] = {

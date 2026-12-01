@@ -4,6 +4,15 @@ Tornio follows a local-first, privacy-first roadmap centered on reliability, zer
 
 ---
 
+## Shipped (`v3.1.0`)
+
+- **Hardware-Calibrated Local LLM Engine (`llm_local` — 7th Engine)**:
+  - Portable `llama.cpp` (`llama-server.exe`) runtime managed natively in `%LOCALAPPDATA%\Tornio` with automatic CPU/AVX2/RAM/GPU/Vulkan profiling, safe Vulkan -> CPU auto-fallback, idle RAM unload, verified `Qwen2.5` Apache 2.0 GGUF catalog, and strict loopback connectors for Ollama, LM Studio, and local OpenAI-compatible servers.
+- **3 Specialized Local AI Synthesis Tools (`58` -> `60` Active Tools)**:
+  - Replaced legacy extractive summarization with dedicated interactive SSE streaming workbenches: **Document & Book Summarizer** (`/ai-doc-summary`), **Meeting & Transcript Synthesizer** (`/ai-meeting-notes`), and **Data, Tables & Code Analyzer** (`/ai-data-analyzer`) backed by deterministic Python pre-analysis, Map-Reduce chunking, and `.md`/`.txt`/`.json`/vector `.pdf`/Live Tray exports.
+
+---
+
 ## Shipped (`v3.0.0`)
 
 - **7 Integrated Studios · 58 Active Local Tools**:

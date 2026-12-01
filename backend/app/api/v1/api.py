@@ -28,6 +28,8 @@ from app.api.v1.endpoints import (
     video,
     studio_tools,
     pipelines,
+    llm,
+    synthesis,
 )
 
 api_router = APIRouter()
@@ -59,3 +61,5 @@ api_router.include_router(workspace.router, prefix="/workspace", tags=["Workspac
 api_router.include_router(video.router, prefix="/video", tags=["Video Studio"])
 api_router.include_router(studio_tools.router, prefix="/tools", tags=["Studio Tools"])
 api_router.include_router(pipelines.router, prefix="/pipelines", tags=["Pipelines"])
+api_router.include_router(llm.router, prefix="/llm", tags=["Local LLM Engine"])
+api_router.include_router(synthesis.router, prefix="/synthesis", tags=["Local AI Synthesis"])

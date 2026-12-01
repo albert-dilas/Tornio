@@ -106,6 +106,7 @@ const DEFAULT_CAPABILITIES: SystemCapabilities = {
   yt_dlp: false,
   rembg_onnx: false,
   whisper_cpu: false,
+  llm_local: false,
 };
 
 let installPollTimer: ReturnType<typeof setInterval> | null = null;
@@ -113,7 +114,7 @@ let updateDownloadPollTimer: ReturnType<typeof setInterval> | null = null;
 
 function mapStatusToSnapshot(data: SystemStatusResponse): SystemSnapshot {
   return {
-    version: data.version || '3.0.0',
+    version: data.version || '3.1.0',
     capabilities: {
       ocr: Boolean(data.capabilities?.ocr),
       word_to_pdf: Boolean(data.capabilities?.word_to_pdf),
@@ -121,6 +122,7 @@ function mapStatusToSnapshot(data: SystemStatusResponse): SystemSnapshot {
       yt_dlp: Boolean(data.capabilities?.yt_dlp),
       rembg_onnx: Boolean(data.capabilities?.rembg_onnx),
       whisper_cpu: Boolean(data.capabilities?.whisper_cpu),
+      llm_local: Boolean(data.capabilities?.llm_local),
     },
     ocrLanguages:
       Array.isArray(data.ocr_languages) && data.ocr_languages.length > 0
@@ -144,7 +146,8 @@ function anyModuleInstalling(mods: SystemModulesInfo | null): boolean {
     mods.ffmpeg?.install_status === 'installing' ||
     mods.yt_dlp?.install_status === 'installing' ||
     mods.rembg_onnx?.install_status === 'installing' ||
-    mods.whisper_cpu?.install_status === 'installing'
+    mods.whisper_cpu?.install_status === 'installing' ||
+    mods.llm_local?.install_status === 'installing'
   );
 }
 

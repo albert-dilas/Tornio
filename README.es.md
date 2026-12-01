@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-    <img src="assets/banner.png" alt="Tornio v3.0.0 - Suite de Escritorio Local-First" width="100%">
+    <img src="assets/banner.png" alt="Tornio v3.1.0 - Suite de Escritorio Local-First" width="100%">
   </picture>
   <br><br>
 
@@ -13,42 +13,42 @@
     &nbsp;|&nbsp;
     <a href="https://albert-dilas.github.io/Tornio/">Sitio Web Oficial</a>
     &nbsp;|&nbsp;
-    <a href="https://github.com/albert-dilas/Tornio/releases/tag/v3.0.0">Descargas y Releases (v3.0.0)</a>
+    <a href="https://github.com/albert-dilas/Tornio/releases/tag/v3.1.0">Descargas y Releases (v3.1.0)</a>
     &nbsp;|&nbsp;
     <a href="https://github.com/albert-dilas/Tornio/discussions">Comunidad y Debates</a>
   </p>
 
   <p>
-    <a href="https://github.com/albert-dilas/Tornio/releases/tag/v3.0.0"><img src="https://img.shields.io/badge/Release-v3.0.0-E04826.svg" alt="Release v3.0.0"></a>
+    <a href="https://github.com/albert-dilas/Tornio/releases/tag/v3.1.0"><img src="https://img.shields.io/badge/Release-v3.1.0-E04826.svg" alt="Release v3.1.0"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2563EB.svg" alt="Licencia Apache 2.0"></a>
     <a href="https://github.com/albert-dilas/Tornio/actions/workflows/ci.yml"><img src="https://github.com/albert-dilas/Tornio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20C%C3%B3digo%20Fuente-18181B.svg" alt="Plataforma Windows x64">
     <img src="https://img.shields.io/badge/Architecture-Local--First%20(127.0.0.1)-10B981.svg" alt="Arquitectura Local-First">
-    <img src="https://img.shields.io/badge/Suite-7%20Studios%20%C2%B7%2058%20Herramientas-3F3F46.svg" alt="7 Studios y 58 Herramientas">
+    <img src="https://img.shields.io/badge/Suite-7%20Studios%20%C2%B7%2060%20Herramientas-3F3F46.svg" alt="7 Studios y 60 Herramientas">
   </p>
 
   <p>
-    <strong>Suite de escritorio gratuita y de código abierto bajo arquitectura <code>[LOCAL-FIRST]</code> para documentos, video, audio, imágenes, utilidades de seguridad e IA local por CPU.</strong><br>
+    <strong>Suite de escritorio gratuita y de código abierto bajo arquitectura <code>[LOCAL-FIRST]</code> para documentos, video, audio, imágenes, utilidades de seguridad e IA con LLM local adaptable al hardware.</strong><br>
     Todo el procesamiento se ejecuta en privado sobre <code>127.0.0.1</code> sin subir archivos ni metadatos a servidores externos.
   </p>
 </div>
 
 ---
 
-## Descarga y Verificación Criptográfica (`v3.0.0`)
+## Descarga y Verificación Criptográfica (`v3.1.0`)
 
-Los binarios oficiales para Windows x64 empaquetan el motor FastAPI en Python, librerías de procesamiento, soporte de bandeja del sistema y la interfaz estática offline Next.js de 76 rutas sin necesidad de instalar Python ni Node.js.
+Los binarios oficiales para Windows x64 empaquetan el motor FastAPI en Python, librerías de procesamiento, soporte de bandeja del sistema y la interfaz estática offline Next.js de 78 rutas sin necesidad de instalar Python ni Node.js.
 
 | Archivo | Formato | Tamaño | Digest SHA-256 | Descarga |
 | :--- | :--- | :---: | :--- | :---: |
-| **`Tornio_Setup_v3.0.0.exe`** | Instalador Windows por usuario (asistente de 3 pasos, sin UAC) | `158.0 MB` | `01bb6bace0d2c9117c458a8e20e1b14f1b433ac3ed87ac087e72071c79e91b0f` | [Descargar Instalador](https://github.com/albert-dilas/Tornio/releases/download/v3.0.0/Tornio_Setup_v3.0.0.exe) |
-| **`Tornio.exe`** | Ejecutable Portátil Independiente | `161.1 MB` | `fd01ed51c06ebfe9d2598c764488a9e6975c589a5f54d5cc4cfa2cb7eb4df684` | [Descargar Portátil](https://github.com/albert-dilas/Tornio/releases/download/v3.0.0/Tornio.exe) |
-| **`SHA256SUMS.txt`** | Manifiesto de Integridad (verificado por el auto-actualizador) | — | — | [Ver Manifiesto](https://github.com/albert-dilas/Tornio/releases/download/v3.0.0/SHA256SUMS.txt) |
+| **`Tornio_Setup_v3.1.0.exe`** | Instalador Windows por usuario (asistente de 3 pasos, sin UAC) | `158.2 MB` | `299a2816c69fdc8c9910d7c2c04797b320c3ec8aaebbf6a4cc6e5478c33d9828` | [Descargar Instalador](https://github.com/albert-dilas/Tornio/releases/download/v3.1.0/Tornio_Setup_v3.1.0.exe) |
+| **`Tornio.exe`** | Ejecutable Portátil Independiente | `161.2 MB` | `a69d461289be588d5bf492eb63f6d9ed4c162ce25456de94287fa98f71b542d2` | [Descargar Portátil](https://github.com/albert-dilas/Tornio/releases/download/v3.1.0/Tornio.exe) |
+| **`SHA256SUMS.txt`** | Manifiesto de Integridad (verificado por el auto-actualizador) | `169 B` | `17eb7924b42a0a1c2bb3ca45e24397e379b259d1ead097a34d49e96ee2f36a54` | [Ver Manifiesto](https://github.com/albert-dilas/Tornio/releases/download/v3.1.0/SHA256SUMS.txt) |
 
 Verifica la integridad en PowerShell antes de ejecutar:
 
 ```powershell
-Get-FileHash .\Tornio_Setup_v3.0.0.exe -Algorithm SHA256
+Get-FileHash .\Tornio_Setup_v3.1.0.exe -Algorithm SHA256
 ```
 
 > **Usuarios previos de OpenPDF v2.x**: Tornio migra automáticamente `%LOCALAPPDATA%\OpenPDF\config.json` y `tessdata\*.traineddata` hacia `%LOCALAPPDATA%\Tornio` en el primer arranque sin sobrescribir configuraciones ya existentes.
@@ -64,7 +64,7 @@ Get-FileHash .\Tornio_Setup_v3.0.0.exe -Algorithm SHA256
     <img src="assets/overview-dark.png" alt="Panel Principal de Tornio y Núcleo de Precisión" width="100%">
   </picture>
   <br>
-  <em>Figura 1: Panel principal de Tornio con Núcleo de Precisión calibrado (telemetría de 6 motores y zona drop), 7 Studios, perfiles por rubro y atajos Alt+1..9.</em>
+  <em>Figura 1: Panel principal de Tornio con Núcleo de Precisión calibrado (telemetría de 7 motores y zona drop), 7 Studios, perfiles por rubro y atajos Alt+1..9.</em>
 </div>
 
 <br>
@@ -93,9 +93,9 @@ Get-FileHash .\Tornio_Setup_v3.0.0.exe -Algorithm SHA256
 
 ---
 
-## 7 Studios y 58 Herramientas Locales
+## 7 Studios y 60 Herramientas Locales
 
-Tornio agrupa 58 herramientas activas (`TOOL_COUNT = 58`) en 7 Studios especializados dentro de un mismo entorno:
+Tornio agrupa 60 herramientas activas (`TOOL_COUNT = 60`) en 7 Studios especializados dentro de un mismo entorno:
 
 | Studio | Herramientas | Capacidades y Motores Locales | Ejecución |
 | :--- | :---: | :--- | :--- |
@@ -104,14 +104,14 @@ Tornio agrupa 58 herramientas activas (`TOOL_COUNT = 58`) en 7 Studios especiali
 | **Estudio de Audio** | `6` | Conversión de formatos (`MP3`/`WAV`/`FLAC`/`OGG`/`M4A`), Recorte de precisión/Fade, Normalización EBU R128, Filtro anti-ruido, Unir Pistas, Editor ID3 (`FFmpeg`) | 100% Offline (Motor Local) |
 | **Estudio de Imágenes** | `7` | Conversor WebP/AVIF y realce de nitidez para escaneos, Optimizador, Redimensionar/Recortar, Limpiador EXIF/GPS, Quitar Fondo local (`U2NetP` ONNX / OpenCV), Constructor ICO/Favicon, Inspector de Paleta | 100% Offline |
 | **Archivos y Dev Lab** | `6` | Inspector/Empaquetador ZIP/TAR/GZ, Verificador SHA-256, Bóveda Cifrada local (`Scrypt + AES-256-GCM`), Transformador JSON/YAML/CSV/XML, Laboratorio Regex y Diff de texto, Generador QR por lotes SVG/PNG | 100% Offline |
-| **IA Local** | `4` | Transcripción de voz en CPU (`faster-whisper` -> `SRT`/`TXT`), Narración TTS local con Windows `SAPI5`, Resumen extractivo de documentos, Fragmentador RAG | 100% Offline |
+| **IA Local** | `6` | Motor LLM Local calibrado al hardware (`llama.cpp` Vulkan/CPU + Ollama/LM Studio) para 3 especialistas de síntesis (Documentos y Libros, Reuniones y Transcripciones, Datos/Tablas/Código con pre-análisis determinista en Python), Transcripción Whisper CPU (`SRT`/`TXT`), Voz TTS local (`SAPI5`), Fragmentador RAG | 100% Offline (Motor Local) |
 | **Captura Web y Red** | `3` | Archivador multimedia (`yt-dlp`), Extractor Web a Markdown limpio, Inspector HTTP/Redirecciones y TLS (`safe_public_get` Anti-SSRF) | Web Intencional + Anti-SSRF |
 
 ---
 
 ## Capacidades Clave de Ingeniería y Escritorio
 
-- **Núcleo de Precisión Calibrado (`EngineOrb3D`)**: Anillo de 6 segmentos reales para motores locales, progreso dinámico de ejecución, panel emergente de telemetría (CPU, RAM, disco libre, purga rápida de temporales) e inspección instantánea al soltar archivos.
+- **Núcleo de Precisión Calibrado (`EngineOrb3D`)**: Anillo de 7 segmentos reales para motores locales, progreso dinámico de ejecución, panel emergente de telemetría (CPU, RAM, disco libre, purga rápida de temporales) e inspección instantánea al soltar archivos.
 - **Archivos de Sesión y Flujos Multipaso**: Inspección universal en `/workspace`, encadenamiento entre herramientas con 1 clic y 5 plantillas listas por rubro en `/pipelines`.
 - **Ciclo de Vida Configurable en Windows**:
   - **Cierre Total por Defecto (`keep_in_background: false`)**: Al cerrar la ventana se detiene el servidor local sin consumo en segundo plano; opción configurable de Bandeja del Sistema nativa vía `ctypes`.
@@ -124,12 +124,12 @@ Tornio agrupa 58 herramientas activas (`TOOL_COUNT = 58`) en 7 Studios especiali
 
 ## Tornio `[LOCAL-FIRST]` frente a Servicios SaaS en la Nube
 
-| Capacidad | Tornio (`v3.0.0`) | Suites SaaS Tradicionales |
+| Capacidad | Tornio (`v3.1.0`) | Suites SaaS Tradicionales |
 | :--- | :--- | :--- |
 | **Residencia de Datos** | `100%` en `127.0.0.1` (archivos nunca salen del PC) | Subidos a servidores externos de terceros |
 | **Cuotas y Límites** | `500 MB` por archivo / `2 GB` en unión, uso ilimitado | Límites diarios, topes de peso y marcas de agua |
 | **Dependencia de Red** | Los estudios principales operan sin conexión | Requiere conexión permanente a Internet |
-| **Cobertura Funcional** | `7` Studios integrados (`58` herramientas) y flujos | Suscripciones separadas para PDF, video, audio e IA |
+| **Cobertura Funcional** | `7` Studios integrados (`60` herramientas) y flujos | Suscripciones separadas para PDF, video, audio e IA |
 | **Auditabilidad** | Código abierto (`Apache 2.0`) + manifiesto `SHA256SUMS.txt` | Procesamiento opaco en servidor remoto |
 
 ---
@@ -164,9 +164,9 @@ Para ejecutar pruebas y compilar binarios Windows, consulta [BUILD_GUIDE.md](BUI
 ## Índice de Documentación
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Topología del sistema, aislamiento en `127.0.0.1`, protección Anti-SSRF `safe_public_get` y FSM
-- [ROADMAP.md](ROADMAP.md) — Hitos publicados en `v3.0.0`, novedades previstas para `v3.1.x` y visión a futuro
+- [ROADMAP.md](ROADMAP.md) — Hitos publicados en `v3.1.0`, próximas entregas y visión a futuro
 - [BUILD_GUIDE.md](BUILD_GUIDE.md) — Configuración local, pruebas y pipeline completo PyInstaller + Inno Setup
-- [CHANGELOG.md](CHANGELOG.md) — Registro histórico completo de cambios desde OpenPDF `v1.0.0` hasta Tornio `v3.0.0`
+- [CHANGELOG.md](CHANGELOG.md) — Registro histórico completo de cambios desde OpenPDF `v1.0.0` hasta Tornio `v3.1.0`
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Reglas de ingeniería, política cero emojis y checklist de PR
 - [SECURITY.md](SECURITY.md) — Política de seguridad y reporte responsable de vulnerabilidades
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — Código de conducta
@@ -177,7 +177,7 @@ Para ejecutar pruebas y compilar binarios Windows, consulta [BUILD_GUIDE.md](BUI
 
 El código original de Tornio se distribuye bajo la licencia **Apache License, Version 2.0** ([LICENSE](LICENSE) y [NOTICE](NOTICE)).
 
-**Aviso de Distribución Binaria Combinada**: Los ejecutables compilados para Windows (`Tornio.exe` y `Tornio_Setup_v3.0.0.exe`) incluyen las librerías `PyMuPDF` (`fitz`) y `pymupdf4llm`, licenciadas bajo **GNU AGPL v3.0**. En estricto cumplimiento de dicha licencia, el código fuente correspondiente completo y el inventario detallado de dependencias de terceros se encuentran publicados de forma abierta en este repositorio y en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Los motores opcionales (`Tesseract OCR`, `FFmpeg`, `LibreOffice`, `yt-dlp`) se mantienen externos y gestionados por el usuario.
+**Aviso de Distribución Binaria Combinada**: Los ejecutables compilados para Windows (`Tornio.exe` y `Tornio_Setup_v3.1.0.exe`) incluyen las librerías `PyMuPDF` (`fitz`) y `pymupdf4llm`, licenciadas bajo **GNU AGPL v3.0**. En estricto cumplimiento de dicha licencia, el código fuente correspondiente completo y el inventario detallado de dependencias de terceros se encuentran publicados de forma abierta en este repositorio y en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Los motores opcionales (`Tesseract OCR`, `FFmpeg`, `LibreOffice`, `yt-dlp`, `llama.cpp`, `Ollama`) se mantienen externos y gestionados por el usuario.
 
 ---
 

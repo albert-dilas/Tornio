@@ -39,6 +39,13 @@ import {
 } from '@/lib/api';
 import { isMutationPending } from '@/lib/fsm';
 import { useI18n } from '@/i18n';
+import LlmSetupCard from '@/components/ai/LlmSetupCard';
+import { useLlmEngine } from '@/hooks/useLlmEngine';
+
+function LlmEngineModalSection() {
+  const engine = useLlmEngine();
+  return <LlmSetupCard engine={engine} compact />;
+}
 
 const MODULE_ORDER: ModuleId[] = [
   'ocr',
@@ -58,6 +65,7 @@ const MODULE_ICONS: Record<ModuleId, React.ComponentType<{ className?: string }>
   yt_dlp: DownloadCloud,
   rembg_onnx: Sparkles,
   whisper_cpu: Mic,
+  llm_local: Cpu,
 };
 
 function formatEngineLabel(engine: string | null | undefined, fallback: string): string {
@@ -68,6 +76,9 @@ function formatEngineLabel(engine: string | null | undefined, fallback: string):
   if (engine === 'yt-dlp' || engine === 'yt_dlp') return 'yt-dlp';
   if (engine === 'onnxruntime' || engine === 'rembg_onnx') return 'ONNX Runtime (u2netp)';
   if (engine === 'faster-whisper' || engine === 'whisper_cpu') return 'faster-whisper (CPU)';
+  if (engine === 'llama.cpp' || engine === 'llm_local') return 'llama.cpp (Portable)';
+  if (engine === 'ollama') return 'Ollama (Local)';
+  if (engine === 'openai_compat') return 'Local OpenAI-API';
   return engine || fallback;
 }
 
@@ -537,6 +548,8 @@ export default function ModulesModal() {
               </div>
             );
           })}
+
+          <LlmEngineModalSection />
         </div>
 
         {/* Modal Footer */}

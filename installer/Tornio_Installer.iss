@@ -1,12 +1,12 @@
 ; =============================================================================
-;  Tornio v3.0.0 - Instalador Minimalista de 3 Pasos (Inno Setup 6)
+;  Tornio v3.1.0 - Instalador Minimalista de 3 Pasos (Inno Setup 6)
 ;  1. Bienvenida y Licencia Apache 2.0
 ;  2. Destino y Preferencias de Escritorio (sincronizadas con config.json)
 ;  3. Instalacion directa y Finalizar
 ; =============================================================================
 
 #define AppName        "Tornio"
-#define AppVersion     "3.0.0"
+#define AppVersion     "3.1.0"
 #define AppPublisher   "Tornio Project"
 #define AppURL         "https://github.com/albert-dilas/Tornio"
 #define AppWebURL      "https://albert-dilas.github.io/Tornio"

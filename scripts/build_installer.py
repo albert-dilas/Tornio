@@ -1,10 +1,10 @@
 """
-Tornio v3.0.0 - Master Build Pipeline
+Tornio v3.1.0 - Master Build Pipeline
 Orquesta el proceso completo de empaquetado:
   1. Genera iconos y banners del instalador (prepare_assets.py)
   2. Compila el frontend estatico Next.js (frontend/out)
   3. Empaqueta el ejecutable monolitico con PyInstaller -> dist/Tornio.exe
-  4. Genera el instalador oficial con Inno Setup -> dist/Tornio_Setup_v3.0.0.exe
+  4. Genera el instalador oficial con Inno Setup -> dist/Tornio_Setup_v3.1.0.exe
   5. Genera el manifiesto criptografico dist/SHA256SUMS.txt para el auto-actualizador
 """
 import hashlib
@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")
@@ -35,13 +35,14 @@ def get_python_executable() -> str:
 
 
 def find_iscc() -> str:
+    local_app_data = os.environ.get("LOCALAPPDATA", "")
     candidates = [
-        r"C:\Users\Albert\AppData\Local\Programs\Inno Setup 6\ISCC.exe",
+        os.path.join(local_app_data, "Programs", "Inno Setup 6", "ISCC.exe") if local_app_data else "",
         r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
         r"C:\Program Files\Inno Setup 6\ISCC.exe",
     ]
     for path in candidates:
-        if os.path.exists(path):
+        if path and os.path.exists(path):
             return path
     which_iscc = shutil.which("ISCC") or shutil.which("iscc")
     if which_iscc:

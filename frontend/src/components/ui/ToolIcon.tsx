@@ -6,9 +6,11 @@ import {
   AudioLines,
   AudioWaveform,
   Blocks,
+  BookOpen,
   Braces,
   Captions,
   Clapperboard,
+  ClipboardList,
   Combine,
   Crop,
   Disc3,
@@ -22,6 +24,7 @@ import {
   FileOutput,
   FileSearch,
   FileSliders,
+  FileSpreadsheet,
   FileText,
   Film,
   Fingerprint,
@@ -115,6 +118,9 @@ export type ToolIconId =
   | 'key-round'
   | 'volume-2'
   | 'file-search'
+  | 'book-open'
+  | 'clipboard-list'
+  | 'file-spreadsheet'
   | 'activity';
 
 const TOOL_ICON_MAP: Record<ToolIconId, LucideIcon> = {
@@ -172,6 +178,9 @@ const TOOL_ICON_MAP: Record<ToolIconId, LucideIcon> = {
   'key-round': KeyRound,
   'volume-2': Volume2,
   'file-search': FileSearch,
+  'book-open': BookOpen,
+  'clipboard-list': ClipboardList,
+  'file-spreadsheet': FileSpreadsheet,
   activity: Activity,
 };
 

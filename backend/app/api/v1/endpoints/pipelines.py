@@ -15,7 +15,9 @@ from starlette.background import BackgroundTask
 
 from app.core.config import settings
 from app.core.dependencies import TempFileManager, get_temp_file_manager
+from app.core.exceptions import BusinessRuleError
 from app.services import studio_tools_service as svc
+from app.services.synthesis_service import export_synthesis_artifact, run_synthesis_complete
 from app.services.page_numbers_pdf import PageNumbersService
 from app.services.pdf_compressor import PDFCompressorService
 from app.services.pdf_metadata import PDFMetadataService
@@ -153,8 +155,33 @@ async def execute_pipeline_endpoint(
         elif step_id == "pdf-to-markdown":
             await md_svc.convert_pdf_to_markdown(current_path, next_path)
             final_name, final_mime = f"{stem}.md", "text/markdown"
-        elif step_id == "ai-doc-summary":
-            final_name, final_mime = svc.process_ai_doc_summary(current_path, orig_name, next_path)
+        elif step_id in ("ai-doc-summary", "ai-meeting-notes", "ai-data-analyzer"):
+            spec_map = {
+                "ai-doc-summary": ("documents", "executive"),
+                "ai-meeting-notes": ("meetings", "minutes"),
+                "ai-data-analyzer": ("data_code", "data_insights"),
+            }
+            spec_id, default_mode = spec_map[step_id]
+            try:
+                md_text, meta = await run_synthesis_complete(
+                    specialist=spec_id,
+                    file_entries=[(current_path, orig_name)],
+                    mode=default_mode,
+                    depth="balanced",
+                    output_language="auto",
+                )
+            except BusinessRuleError as exc:
+                raise HTTPException(status_code=503, detail=str(exc))
+            final_name, final_mime = export_synthesis_artifact(
+                output_path=next_path,
+                export_format="md",
+                title=f"Sintesis - {Path(orig_name).stem}",
+                markdown_content=md_text,
+                specialist=spec_id,
+                mode=default_mode,
+                model_name=str((meta.get("model") or {}).get("name") or ""),
+                metrics=meta.get("metrics") or {},
+            )
         elif step_id == "pdf-tables-csv":
             final_name, final_mime = svc.process_pdf_tables_csv(current_path, next_path)
         elif step_id == "image-exif-strip":

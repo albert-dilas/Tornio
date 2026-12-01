@@ -273,11 +273,38 @@ async def execute_studio_tool(
             primary_path, output_path, custom_text=custom_text
         )
 
-    elif tool_id == "ai-doc-summary":
+    elif tool_id in ("ai-doc-summary", "ai-meeting-notes", "ai-data-analyzer"):
         if not primary_path:
-            raise HTTPException(status_code=400, detail="Sube un documento PDF, Markdown o TXT.")
-        out_name, media_type = svc.process_ai_doc_summary(
-            primary_path, primary_name, output_path
+            raise HTTPException(status_code=400, detail="Sube un archivo compatible para sintetizar con IA local.")
+        spec_map = {
+            "ai-doc-summary": ("documents", mode or "executive"),
+            "ai-meeting-notes": ("meetings", mode or "minutes"),
+            "ai-data-analyzer": ("data_code", mode or "data_insights"),
+        }
+        spec_id, chosen_mode = spec_map[tool_id]
+        from app.core.exceptions import BusinessRuleError
+        from app.services.synthesis_service import export_synthesis_artifact, run_synthesis_complete
+
+        try:
+            md_text, meta = await run_synthesis_complete(
+                specialist=spec_id,
+                file_entries=[(primary_path, primary_name)],
+                mode=chosen_mode,
+                depth="balanced",
+                output_language=language or "auto",
+            )
+        except BusinessRuleError as exc:
+            raise HTTPException(status_code=503, detail=str(exc))
+
+        out_name, media_type = export_synthesis_artifact(
+            output_path=output_path,
+            export_format="md",
+            title=f"Sintesis - {Path(primary_name).stem}",
+            markdown_content=md_text,
+            specialist=spec_id,
+            mode=chosen_mode,
+            model_name=str((meta.get("model") or {}).get("name") or ""),
+            metrics=meta.get("metrics") or {},
         )
 
     elif tool_id == "ai-doc-chunks":

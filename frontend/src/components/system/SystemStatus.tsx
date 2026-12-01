@@ -174,7 +174,7 @@ export function SystemStatusBadge() {
                 </span>
               </div>
               <div className="pt-2 border-t border-[var(--border)] space-y-1">
-                {(['ocr', 'word_to_pdf', 'ffmpeg', 'yt_dlp', 'rembg_onnx', 'whisper_cpu'] as const).map(
+                {(['ocr', 'word_to_pdf', 'ffmpeg', 'yt_dlp', 'rembg_onnx', 'whisper_cpu', 'llm_local'] as const).map(
                   (key) => (
                     <div key={key} className="flex items-center justify-between">
                       <span className="text-[var(--fg-muted)]">

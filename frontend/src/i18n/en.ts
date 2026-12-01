@@ -99,8 +99,8 @@ export const en: TranslationDictionary = {
     },
     'ai-local': {
       name: 'Local AI',
-      tagline: 'Offline voice & reading',
-      description: 'Private Whisper CPU speech-to-text, local TTS, document summaries, and local RAG chunking.',
+      tagline: 'Local LLM, voice & analysis',
+      description: 'Hardware-calibrated local LLM synthesis for documents, meetings, and data/code, plus offline Whisper transcription and TTS.',
     },
     'web-online': {
       name: 'Web & Capture',
@@ -333,8 +333,16 @@ export const en: TranslationDictionary = {
       description: 'Generate offline WAV narration from text and Markdown notes locally.',
     },
     'ai-doc-summary': {
-      name: 'Local Document Summary',
-      description: 'Extract structured bullet points and glossaries using local models.',
+      name: 'Document & Book Summarizer',
+      description: 'Local LLM synthesis for PDF (with OCR), DOCX, PPTX, EPUB, HTML, and multi-file batches across 6 modes.',
+    },
+    'ai-meeting-notes': {
+      name: 'Meeting & Transcript Synthesizer',
+      description: 'Turn SRT/VTT captions, notes, or audio/video (Whisper) into minutes, owner action tables, and lecture notes.',
+    },
+    'ai-data-analyzer': {
+      name: 'Data, Tables & Code Analyzer',
+      description: 'Pre-computes verified CSV/XLSX/JSON stats, log error clusters, and code AST symbols before local LLM synthesis.',
     },
     'ai-doc-chunks': {
       name: 'Local RAG Chunker',
@@ -390,7 +398,7 @@ export const en: TranslationDictionary = {
     phase2ModalTitle: 'In development',
     phase2ModalBody: 'This tool is part of the Tornio v3 modular architecture and integrates seamlessly with Session Files.',
     phase2ModalTarget: 'Target release',
-    phase2ModalOpenRoadmap: 'Explore full Roadmap (58 modules)',
+    phase2ModalOpenRoadmap: 'Explore full Roadmap (60 modules)',
     phase2ModalOpenModules: 'Prepare local engines',
     telemetryCpu: 'CPU',
     telemetryRam: 'RAM',
@@ -419,7 +427,7 @@ export const en: TranslationDictionary = {
       configureEngines: 'Configure engines',
       desktopSettings: 'System & Desktop',
     },
-    studioEvolutionNotice: 'Tornio v3.0 · 58 active local tools. Upcoming releases will add new workflows shaped by user requests.',
+    studioEvolutionNotice: 'Tornio v3.1 · 60 active local tools. Upcoming releases will add new workflows shaped by user requests.',
     proposeToolBtn: 'Suggest a tool',
     viewRoadmapLink: 'View Roadmap',
   },
@@ -545,7 +553,7 @@ export const en: TranslationDictionary = {
   },
   modulesModal: {
     title: 'Local Engines Center',
-    subtitle: 'Connect or 1-click install all 6 optional local Tornio engines without opening a terminal.',
+    subtitle: 'Connect or 1-click install all 7 optional local Tornio engines without opening a terminal.',
     rescanSystem: 'Re-scan system',
     rescanDone: 'System scan completed.',
     rescanError: 'Could not reach the local backend to scan engines.',
@@ -621,6 +629,13 @@ export const en: TranslationDictionary = {
         installDesc: 'Prepares an isolated Python venv with faster-whisper under local modules.',
         placeholderPath: '',
       },
+      llm_local: {
+        title: 'Local LLM Engine (llama.cpp / Ollama)',
+        shortTitle: 'Local LLM',
+        subtitle: 'Hardware-calibrated local language models on 127.0.0.1 with Vulkan/CPU fallback for all 3 synthesis specialists.',
+        installDesc: 'Downloads portable llama.cpp plus the recommended lightweight model for your PC.',
+        placeholderPath: 'e.g. C:\\models\\qwen2.5-3b-instruct-q4_k_m.gguf',
+      },
     },
   },
   commandPalette: {
@@ -634,7 +649,7 @@ export const en: TranslationDictionary = {
     actions: {
       modules: {
         label: 'Open Local Engines Center',
-        description: 'Install or link Tesseract, LibreOffice, FFmpeg, yt-dlp, ONNX, and Whisper',
+        description: 'Install or link Tesseract, LibreOffice, FFmpeg, yt-dlp, ONNX, Whisper, and Local LLM',
       },
       workspace: {
         label: 'Open Session Files',
@@ -672,7 +687,7 @@ export const en: TranslationDictionary = {
   },
   settings: {
     title: 'Settings & Personalization',
-    subtitle: 'Tune Tornio surface skins, organize Studios, inspect all 6 local engines, and export your profile.',
+    subtitle: 'Tune Tornio surface skins, organize Studios, inspect all 7 local engines, and export your profile.',
     checkUpdatesBtn: 'Check for Updates',
     resetDefaults: 'Reset defaults',
     resetConfirm: 'Reset all settings back to factory defaults?',

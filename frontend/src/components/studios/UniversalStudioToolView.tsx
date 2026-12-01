@@ -496,10 +496,6 @@ function resolveToolRuntimeConfig(toolId: string): ToolRuntimeConfig {
           },
         ],
       };
-    case 'ai-doc-summary':
-      return {
-        outputExtension: '.md',
-      };
     case 'ai-doc-chunks':
       return {
         outputExtension: '.json',

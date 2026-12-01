@@ -150,7 +150,7 @@ def generate_wizard_banner(dst_path: str) -> None:
 
     draw.text((40, 210), "Tornio", fill=(255, 255, 255), font=font_title)
     draw.rounded_rectangle([152, 218, 214, 240], radius=5, fill=(224, 72, 38))
-    draw.text((163, 222), "v3.0.0", fill=(255, 255, 255), font=font_ver)
+    draw.text((163, 222), "v3.1.0", fill=(255, 255, 255), font=font_ver)
 
     draw.text((40, 254), "Local-First Workbench", fill=(161, 161, 170), font=font_sub)
 
@@ -160,7 +160,7 @@ def generate_wizard_banner(dst_path: str) -> None:
     # Tres puntos clave minimalistas sin saturacion de cajas
     pillars = [
         "100% Local en 127.0.0.1",
-        "7 Studios  |  58 Herramientas",
+        "7 Studios  |  60 Herramientas",
         "Verificacion SHA-256",
     ]
     y_cursor = 328

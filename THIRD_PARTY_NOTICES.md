@@ -71,3 +71,6 @@ These tools are **not** statically bundled inside `Tornio.exe` or `Tornio_Setup_
 | `yt-dlp` | Unlicense | User binary directory or WinGet (`yt-dlp.yt-dlp`) |
 | `faster-whisper` (CTranslate2) | MIT | Isolated local Python venv (`%LOCALAPPDATA%\Tornio\modules\ai-venv`) |
 | `u2netp.onnx` model | Apache-2.0 / MIT (Rembg / U2-Net) | Downloaded on user demand into `%LOCALAPPDATA%\Tornio\models` |
+| `llama.cpp` (`llama-server`) | MIT | Downloaded on user demand from official `ggml-org/llama.cpp` releases into `%LOCALAPPDATA%\Tornio\bin\llama` |
+| `Qwen2.5-Instruct-GGUF` models (`0.5B` / `1.5B` / `3B` / `7B`) | Apache-2.0 | Downloaded on user demand from official Hugging Face `Qwen/*-GGUF` repositories into `%LOCALAPPDATA%\Tornio\models\llm` |
+| `Ollama` | MIT | Optional user system service or WinGet (`Ollama.Ollama`) connected strictly over `127.0.0.1` |

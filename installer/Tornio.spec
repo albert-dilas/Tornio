@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Tornio v3.0.0 - PyInstaller Spec
+# Tornio v3.1.0 - PyInstaller Spec
 # Genera el ejecutable monolitico: FastAPI backend + Next.js static export + Tray + Auto-Updater
 
 import os

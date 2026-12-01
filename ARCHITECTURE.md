@@ -1,6 +1,6 @@
-# Architecture Overview — Tornio v3.0.0
+# Architecture Overview — Tornio v3.1.0
 
-Tornio (formerly OpenPDF) is a `[LOCAL-FIRST]` desktop workbench built around strict data isolation, single-binary distribution, and composable studio pipelines. Every document transformation, video/audio render, local AI job, and cryptographic check executes on `127.0.0.1` without transmitting user payloads to external servers.
+Tornio (formerly OpenPDF) is a `[LOCAL-FIRST]` desktop workbench built around strict data isolation, single-binary distribution, and composable studio pipelines. Every document transformation, video/audio render, local LLM synthesis job, and cryptographic check executes on `127.0.0.1` without transmitting user payloads to external servers.
 
 ---
 
@@ -9,9 +9,9 @@ Tornio (formerly OpenPDF) is a `[LOCAL-FIRST]` desktop workbench built around st
 ```mermaid
 flowchart TD
     subgraph UI ["Presentation Layer (Next.js 14 Static Export + Zustand)"]
-        AppShell["AppShell (Command Palette Ctrl+K, Skins, 7 Studios, 58 Tools)"]
-        FSM["Finite State Machines (fsm.ts: loading, revalidating, pending, aborted, offline)"]
-        Hook["useToolProcessor (X-Request-Id + Disk Quota Guard + Millisecond Cancel)"]
+        AppShell["AppShell (Command Palette Ctrl+K, Skins, 7 Studios, 60 Tools)"]
+        FSM["Finite State Machines (fsm.ts + SynthesisPhase SSE FSM)"]
+        Hook["useToolProcessor & useSynthesisController (AbortController + Quota Guard)"]
         AppShell --> FSM
         AppShell --> Hook
     end
@@ -23,7 +23,7 @@ flowchart TD
     end
 
     subgraph API ["Local Engine (FastAPI + Uvicorn ASGI)"]
-        Router["REST & SSE Router (/api/v1/*)"]
+        Router["REST & SSE Router (/api/v1/*, /api/v1/llm/*, /api/v1/synthesis/*)"]
         ReqMid["RequestIdContextMiddleware -> ActiveProcessRegistry"]
         JobMgr["JobManager (Thread-Safe SSE Queue + Session Assets)"]
         TempMgr["TempFileManager (1 MiB Streaming + Magic Bytes Guard)"]
@@ -33,8 +33,8 @@ flowchart TD
     end
 
     subgraph Domains ["Processing Engines"]
-        Offline["100% Offline: PyMuPDF, OpenCV, Pillow, Scrypt+AES-256-GCM, QR, Regex/Data"]
-        Optional["User-Managed Local Engines: Tesseract OCR, MS Word COM / LibreOffice, FFmpeg, yt-dlp, U2NetP ONNX, Faster-Whisper"]
+        Offline["100% Offline: PyMuPDF, OpenCV, Pillow, Scrypt+AES-256-GCM, Deterministic Extractors/AST"]
+        Optional["User-Managed Local Engines: Tesseract OCR, MS Word COM / LibreOffice, FFmpeg, yt-dlp, U2NetP ONNX, Faster-Whisper, Local LLM (llama.cpp / Ollama)"]
         Online["Anti-SSRF Guarded Web Tools: safe_public_get (DNS + RFC1918 + 3xx hop check)"]
     end
 
@@ -49,7 +49,7 @@ flowchart TD
 
 ### 1. Local-First Isolation & Anti-SSRF Guard
 - **Loopback Binding**: Uvicorn binds strictly to `127.0.0.1` on an available port in `8000–8010` with CORS restricted to loopback origins.
-- **Offline Static Bundle**: The Next.js 14 UI compiles with `output: 'export'` into `frontend/out` (76 pre-rendered static routes) with embedded local fonts and vector icons (`lucide-react`), eliminating CDN dependencies at runtime.
+- **Offline Static Bundle**: The Next.js 14 UI compiles with `output: 'export'` into `frontend/out` (78 pre-rendered static routes) with embedded local fonts and vector icons (`lucide-react`), eliminating CDN dependencies at runtime.
 - **Hop-by-Hop SSRF Protection** ([network.py](backend/app/utils/network.py)): Online utilities (`url-to-pdf`, `translate-pdf`, `qr-pdf/inspect`, `web-markdown-clip`, `web-headers-ssl`) resolve hostnames via DNS, block private/loopback/link-local/cloud-metadata IP ranges, and manually follow redirects via `safe_public_get` so `3xx` hops cannot pivot to internal networks.
 
 ### 2. Constant-Memory Streaming, Quota Guard & Real Subprocess Cancellation
@@ -70,3 +70,9 @@ flowchart TD
 ### 5. Desktop Lifecycle & Single-Instance Wake
 - Preferences in `%LOCALAPPDATA%\Tornio\config.json` (`desktop` block) are written at install time by Inno Setup ([Tornio_Installer.iss](installer/Tornio_Installer.iss)) and synchronized live from Settings -> System & Desktop (`HKCU` Windows autostart and `"Abrir con Tornio"` Explorer context menu, zero UAC required).
 - Launching `Tornio.exe` while running checks `%LOCALAPPDATA%\Tornio\instance.json` and `/health`; if active, it forwards optional file paths to `/api/v1/system/open-window` for instant Session Files ingestion instead of spawning duplicate processes.
+
+### 6. Hardware-Calibrated Local LLM Runtime & Deterministic Synthesis (`llm_runtime.py` + `synthesis_service.py`)
+- **Hardware Profiling & Model Calibration**: `detect_hardware_profile()` inspects physical/logical CPU cores, Windows `AVX2` instruction availability (`IsProcessorFeaturePresent(40)`), total/available RAM, NVIDIA VRAM (`nvidia-smi`), AMD/Intel GPU (`Win32_VideoController`), and `vulkan-1.dll`, automatically matching hosts to curated Apache 2.0 `Qwen2.5-Instruct` (`Q4_K_M`) profiles (`0.5B`, `1.5B`, `3B`, `7B`).
+- **Self-Healing Execution & Idle Release**: Managed portable `llama-server.exe` runs lazily on an ephemeral loopback port (`127.0.0.1:<port>`). If Vulkan GPU offload (`-ngl 99`) fails on startup or driver init, Tornio automatically restarts in Safe CPU mode (`-ngl 0`) and surfaces a clear notice. An idle watchdog releases RAM/VRAM after 5 minutes of inactivity, and FastAPI `lifespan()` shuts down any running process on exit.
+- **Strict Loopback & Supply-Chain Guards**: External providers (Ollama, LM Studio, Jan, KoboldCpp) are strictly restricted to `127.0.0.1` / `localhost` / `::1`. Managed runtime/model downloads enforce HTTPS host allowlists, Zip-Slip path containment, disk quota checks, and `GGUF` magic-header validation.
+- **Deterministic Pre-Analysis + Semantic Map-Reduce**: Before invoking the LLM, `content_extractors.py` performs zero-bloat extraction (PDF with OCR fallback, DOCX, PPTX, EPUB, SRT/VTT, Whisper audio/video) and deterministic Python pre-analysis for tabular data (native `.xlsx`/`.csv` min/max/mean/median/sum/null%/IQR outliers), `.log` error clustering, and source code AST/symbol outlines so generated summaries never hallucinate figures. Long documents automatically run semantic Map-Reduce with real-time SSE stage progress and `AbortController` cancellation.

@@ -56,7 +56,7 @@ def migrate_legacy_openpdf_data(
 
 class Settings:
     PROJECT_NAME: str = "Tornio"
-    VERSION: str = "3.0.0"
+    VERSION: str = "3.1.0"
     API_V1_STR: str = "/api/v1"
 
     # Directorio temporal para procesar archivos antes de descargarlos

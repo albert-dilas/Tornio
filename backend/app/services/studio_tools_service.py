@@ -1231,67 +1231,34 @@ def process_ai_tts_local(
 def process_ai_doc_summary(
     input_path: str, original_name: str, output_path: str
 ) -> Tuple[str, str]:
-    """Resumen extractivo inteligente (TextRank/TF) + Auditoría de Datos Sensibles (PII) 100% offline."""
-    text = _extract_document_text(input_path)
-    clean_text = re.sub(r"\s+", " ", text).strip()
+    """Delega el resumen documental al motor LLM local real (synthesis_service) sin salidas extractivas falsas."""
+    import asyncio
+    from app.core.exceptions import BusinessRuleError
+    from app.services.synthesis_service import export_synthesis_artifact, run_synthesis_complete
 
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean_text) if len(s.strip()) > 35]
-    words = re.findall(r"\b[a-zA-ZáéíóúÁÉÍÓÚñÑ]{4,}\b", clean_text.lower())
-    stopwords = {
-        "para", "como", "este", "esta", "estos", "estas", "desde", "hasta", "sobre",
-        "entre", "cuando", "donde", "porque", "aunque", "todos", "todas", "tiene",
-        "tienen", "puede", "pueden", "with", "that", "this", "from", "have", "will",
-    }
-    filtered_words = [w for w in words if w not in stopwords]
-    freq = Counter(filtered_words)
+    try:
+        md_text, meta = asyncio.run(
+            run_synthesis_complete(
+                specialist="documents",
+                file_entries=[(input_path, original_name)],
+                mode="executive",
+                depth="balanced",
+                output_language="auto",
+            )
+        )
+    except BusinessRuleError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
 
-    scored_sentences: List[Tuple[float, int, str]] = []
-    for idx, sent in enumerate(sentences):
-        s_words = re.findall(r"\b[a-zA-ZáéíóúÁÉÍÓÚñÑ]{4,}\b", sent.lower())
-        if not s_words:
-            continue
-        score = sum(freq.get(w, 0) for w in s_words) / (len(s_words) ** 0.75)
-        scored_sentences.append((score, idx, sent))
-
-    top_sentences = [
-        sent for _, _, sent in sorted(sorted(scored_sentences, reverse=True)[:7], key=lambda x: x[1])
-    ]
-    top_keywords = [w for w, _ in freq.most_common(12)]
-
-    # Detección inteligente de PII (correos, teléfonos, URLs, montos/fechas)
-    emails = set(re.findall(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+", text))
-    phones = set(re.findall(r"\+?\d[\d\s().-]{7,}\d", text))
-    urls = set(re.findall(r"https?://[^\s)>\]\"']+", text))
-
-    report_lines = [
-        f"# Tornio · Resumen Ejecutivo e Inteligencia Documental: `{original_name}`",
-        "",
-        "## 1. Métricas del Documento",
-        f"- **Palabras totales**: `{len(words):,}`",
-        f"- **Oraciones analizadas**: `{len(sentences):,}`",
-        f"- **Términos clave dominantes**: {', '.join(f'`{k}`' for k in top_keywords) or 'N/A'}",
-        "",
-        "## 2. Puntos Clave Extraídos (Síntesis Local)",
-        "",
-    ]
-    if top_sentences:
-        for s in top_sentences:
-            report_lines.append(f"- {s}")
-    else:
-        report_lines.append(f"- {clean_text[:600] or 'Documento sin texto extraíble (requiere OCR previo).'}")
-
-    report_lines.extend(
-        [
-            "",
-            "## 3. Auditoría de Privacidad y Datos Sensibles (PII)",
-            f"- **Correos electrónicos detectados**: `{len(emails)}`",
-            f"- **Teléfonos / Identificadores numéricos**: `{len(phones)}`",
-            f"- **Enlaces externos (URLs)**: `{len(urls)}`",
-        ]
+    return export_synthesis_artifact(
+        output_path=output_path,
+        export_format="md",
+        title=f"Resumen - {Path(original_name).stem}",
+        markdown_content=md_text,
+        specialist="documents",
+        mode="executive",
+        model_name=str((meta.get("model") or {}).get("name") or ""),
+        metrics=meta.get("metrics") or {},
     )
-
-    Path(output_path).write_text("\n".join(report_lines), encoding="utf-8")
-    return f"resumen_{Path(original_name).stem}.md", "text/markdown"
 
 
 def process_ai_doc_chunks(

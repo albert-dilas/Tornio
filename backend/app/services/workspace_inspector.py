@@ -430,16 +430,16 @@ def _compute_suggested_tools(domain: str, filename: str, metadata: Dict[str, Any
     if domain == "pdf":
         if metadata.get("is_encrypted"):
             return ["unlock-pdf", "metadata-pdf"]
-        tools = ["compress-pdf", "organize-pdf", "split-pdf", "pdf-to-word", "pdf-to-jpg", "pdf-to-markdown"]
+        tools = ["ai-doc-summary", "compress-pdf", "organize-pdf", "split-pdf", "pdf-to-word", "pdf-to-markdown"]
         if metadata.get("has_text") is False:
             tools.insert(0, "ocr-pdf")
         return tools[:6]
 
     if domain == "video":
-        return ["video-studio"]
+        return ["video-studio", "ai-meeting-notes", "ai-transcribe"]
 
     if domain == "audio":
-        return ["video-studio"]
+        return ["ai-meeting-notes", "ai-transcribe", "video-studio"]
 
     if domain == "image":
         tools = ["jpg-to-pdf"]
@@ -448,7 +448,19 @@ def _compute_suggested_tools(domain: str, filename: str, metadata: Dict[str, Any
         return tools
 
     if ext in WORD_EXTENSIONS:
-        return ["word-to-pdf"]
+        return ["ai-doc-summary", "word-to-pdf"]
+
+    if ext in (".pptx", ".epub", ".html", ".htm", ".rtf"):
+        return ["ai-doc-summary"]
+
+    if ext in (".srt", ".vtt"):
+        return ["ai-meeting-notes"]
+
+    if ext in (".csv", ".tsv", ".xlsx", ".json", ".yaml", ".yml", ".xml", ".log", ".py", ".ts", ".tsx", ".js", ".sql"):
+        return ["ai-data-analyzer", "data-transform"]
+
+    if ext in (".md", ".markdown", ".txt"):
+        return ["ai-doc-summary", "ai-meeting-notes", "ai-doc-chunks"]
 
     return []
 

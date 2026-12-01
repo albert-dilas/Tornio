@@ -33,6 +33,7 @@ const MODULE_ITEMS: {
   { id: 'yt_dlp', icon: DownloadCloud },
   { id: 'rembg_onnx', icon: Sparkles },
   { id: 'whisper_cpu', icon: Mic },
+  { id: 'llm_local', icon: Cpu },
 ];
 
 export default function ModulesPanel() {

@@ -38,7 +38,7 @@ const STEP_CATALOG: { id: string; labelEs: string; labelEn: string; domain: stri
   { id: 'watermark-pdf', labelEs: 'Estampar marca de agua', labelEn: 'Stamp watermark', domain: 'pdf' },
   { id: 'compress-pdf', labelEs: 'Comprimir peso del PDF', labelEn: 'Compress PDF size', domain: 'pdf' },
   { id: 'protect-pdf', labelEs: 'Proteger con contraseña AES-256', labelEn: 'Protect with AES-256 password', domain: 'pdf' },
-  { id: 'ai-doc-summary', labelEs: 'Extraer Resumen Ejecutivo (.MD)', labelEn: 'Extract Executive Summary (.MD)', domain: 'pdf' },
+  { id: 'ai-doc-summary', labelEs: 'Síntesis Ejecutiva con LLM Local (.MD)', labelEn: 'Local LLM Executive Synthesis (.MD)', domain: 'pdf' },
   { id: 'pdf-tables-csv', labelEs: 'Extraer Tablas a Excel (.CSV)', labelEn: 'Extract Tables to Excel (.CSV)', domain: 'pdf' },
   { id: 'image-exif-strip', labelEs: 'Borrar ubicación GPS y EXIF', labelEn: 'Strip GPS & EXIF data', domain: 'image' },
   { id: 'image-enhance-scan', labelEs: 'Súper Nitidez para foto de apuntes', labelEn: 'Super Sharpness for document photo', domain: 'image' },

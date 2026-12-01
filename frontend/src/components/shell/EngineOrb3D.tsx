@@ -26,6 +26,7 @@ const ENGINE_KEYS: (keyof SystemCapabilities)[] = [
   'yt_dlp',
   'rembg_onnx',
   'whisper_cpu',
+  'llm_local',
 ];
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
@@ -79,7 +80,7 @@ export default function EngineOrb3D({
 
   const readyEngines = capabilities
     ? ENGINE_KEYS.map((k) => Boolean(capabilities[k]))
-    : [false, false, false, false, false, false];
+    : ENGINE_KEYS.map(() => false);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (!enable3D || !btnRef.current) return;
@@ -173,11 +174,12 @@ export default function EngineOrb3D({
           />
         )}
 
-        {/* 6 Precision Engine Segments around Outer Perimeter */}
+        {/* 7 Precision Engine Segments around Outer Perimeter */}
         {ENGINE_KEYS.map((key, idx) => {
-          const gapDeg = 9;
-          const spanDeg = 60 - gapDeg;
-          const startAngle = idx * 60 + gapDeg / 2;
+          const stepDeg = 360 / ENGINE_KEYS.length;
+          const gapDeg = 7;
+          const spanDeg = stepDeg - gapDeg;
+          const startAngle = idx * stepDeg + gapDeg / 2;
           const endAngle = startAngle + spanDeg;
           const isReady = readyEngines[idx];
           return (
